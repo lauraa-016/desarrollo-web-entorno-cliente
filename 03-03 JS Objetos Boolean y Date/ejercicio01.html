@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 01 - Fecha manual</title>
+</head>
+
+<body>
+
+    <h1>Fecha de hoy</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let hoy = new Date(2026, 11, 2);
+
+        document.getElementById("resultado").innerHTML =
+            hoy.toLocaleDateString("es-ES");
+
+    </script>
+
+</body>
+</html>

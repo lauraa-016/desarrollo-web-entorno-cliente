@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 06 - DateJS</title>
+
+    <script type="text/javascript" src="date-es-ES.js"></script>
+</head>
+
+<body>
+
+    <h1>Ejemplos de la librería DateJS</h1>
+
+    <script>
+
+        document.write("1. Obtengo la fecha de hoy a las 00:00: " 
+            + Date.today() + "<br>");
+
+        document.write("2. Obtengo la fecha del próximo viernes: " 
+            + Date.today().next().friday() + "<br>");
+
+        document.write("3. Obtengo la fecha del lunes anterior: " 
+            + Date.today().last().monday() + "<br>");
+
+        document.write("4. Obtengo la fecha del próximo marzo: " 
+            + new Date().next().march() + "<br>");
+
+        document.write("5. Obtengo la fecha de hace una semana: " 
+            + new Date().last().week() + "<br>");
+
+        document.write("6. Compruebo si hoy es viernes: " 
+            + Date.today().is().friday() + "<br>");
+
+        document.write("7. Compruebo si hoy es viernes de forma abreviada: " 
+            + Date.today().is().fri() + "<br>");
+
+        document.write("8. Compruebo si estamos en noviembre: " 
+            + Date.today().is().november() + "<br>");
+
+        document.write("9. Compruebo si estamos en noviembre de forma abreviada: " 
+            + Date.today().is().nov() + "<br>");
+
+        document.write("10. Compruebo si hoy es un día entre semana: " 
+            + Date.today().is().weekday() + "<br>");
+
+        document.write("11. Añado un día a la fecha actual: " 
+            + Date.today().addDays(1) + "<br>");
+
+        document.write("12. Resto tres meses a la fecha actual: " 
+            + Date.today().addMonths(-3) + "<br>");
+
+        document.write("13. Añado un día utilizando add(): " 
+            + Date.today().add(1).day() + "<br>");
+
+        document.write("14. Resto tres meses utilizando add(): " 
+            + Date.today().add(-3).months() + "<br>");
+
+        document.write("15. Obtengo la fecha de dentro de un día: " 
+            + (1).day().fromNow() + "<br>");
+
+        document.write("16. Obtengo la fecha de hace tres meses: " 
+            + (3).months().ago() + "<br>");
+
+        var n = 6;
+
+        document.write("17. Obtengo la fecha de dentro de seis meses: " 
+            + n.months().fromNow() + "<br>");
+
+        document.write("18. Obtengo el lunes de esta semana: " 
+            + Date.monday() + "<br>");
+
+        document.write("19. Obtengo el lunes de forma abreviada: " 
+            + Date.mon() + "<br>");
+
+        document.write("20. Obtengo el primero de marzo de este año: " 
+            + Date.march() + "<br>");
+
+        document.write("21. Obtengo marzo de forma abreviada: " 
+            + Date.mar() + "<br>");
+
+        document.write("22. Obtengo el primer jueves de este mes: " 
+            + Date.today().first().thursday() + "<br>");
+
+        document.write("23. Obtengo el segundo jueves de este mes: " 
+            + Date.today().second().thursday() + "<br>");
+
+        document.write("24. Obtengo el tercer jueves de marzo: " 
+            + Date.march().third().thursday() + "<br>");
+
+        document.write("25. Obtengo el cuarto domingo de octubre: " 
+            + Date.october().fourth().sunday() + "<br>");
+
+        try {
+
+            document.write("26. Obtengo el quinto domingo de este mes: " 
+                + Date.today().fifth().sunday() + "<br>");
+
+        } catch (error) {
+
+            document.write("26. Este mes no tiene quinto domingo.<br>");
+
+        }
+
+        document.write("27. Obtengo el último domingo de octubre: " 
+            + Date.october().final().sunday() + "<br>");
+
+        document.write("28. Obtengo el primer lunes del año: " 
+            + Date.january().first().monday() + "<br>");
+
+        document.write("29. Obtengo el último viernes del año: " 
+            + Date.december().final().friday() + "<br>");
+
+        document.write("30. Obtengo la fecha de hoy a las 18:15: " 
+            + Date.today().at("6:15pm") + "<br>");
+
+        var time = {hour: 18, minute: 15};
+
+        document.write("31. Establezco la hora mediante un objeto: " 
+            + Date.today().at(time) + "<br>");
+
+        var birthDayParty = {
+            month: 1,
+            day: 20,
+            hour: 20,
+            minute: 30
+        };
+
+        document.write("32. Establezco la fecha y hora mediante un objeto: " 
+            + Date.today().set(birthDayParty) + "<br>");
+
+    </script>
+
+</body>
+</html>

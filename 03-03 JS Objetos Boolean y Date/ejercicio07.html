@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 07 - Cálculos con DateJS</title>
+
+    <script type="text/javascript" src="date-es-ES.js"></script>
+</head>
+
+<body>
+
+    <h1>Cálculos de fechas con DateJS</h1>
+
+    <script>
+
+        let dia = parseInt(window.prompt("Introduce tu día de nacimiento: "));
+        let mes = parseInt(window.prompt("Introduce tu mes de nacimiento: "));
+
+        let hoy = Date.today();
+
+        let proximoLunes = Date.today().next().monday();
+
+        let hoy23 = Date.today().at("11:00pm");
+
+        let dentroUnAnio = Date.today().addYears(1);
+
+        let primerLunes = Date.today().addMonths(1).first().monday();
+
+        let esViernes = Date.today().is().friday();
+
+        let fueSeptiembre = Date.today().addMonths(-1).is().september();
+
+        document.write("1. Hoy: " 
+            + hoy.toString("dd/MM/yyyy") + "<br>");
+
+        document.write("2. Próximo lunes: " 
+            + proximoLunes.toString("dd/MM/yyyy") + "<br>");
+
+        document.write("3. Hoy a las 23:00: " 
+            + hoy23.toString("dd/MM/yyyy HH:mm") + "<br>");
+
+        document.write("4. Hoy dentro de un año: " 
+            + dentroUnAnio.toString("dd/MM/yyyy") + "<br>");
+
+        if (mes >= 1 && mes <= 12 && dia >= 1 &&
+            dia <= Date.getDaysInMonth(hoy.getFullYear(), mes - 1)) {
+
+            let cumpleanios = Date.today().set({
+                month: mes - 1,
+                day: dia
+            });
+
+            document.write("5. Mi cumpleaños este año: " 
+                + cumpleanios.toString("dd/MM/yyyy") + "<br>");
+
+        } else {
+
+            document.write("5. Error: fecha de cumpleaños incorrecta.<br>");
+
+        }
+
+        document.write("6. Primer lunes del mes que viene: " 
+            + primerLunes.toString("dd/MM/yyyy") + "<br>");
+
+        document.write("7. ¿Hoy es viernes?: " 
+            + esViernes + "<br>");
+
+        document.write("8. ¿Hace un mes fue septiembre?: " 
+            + fueSeptiembre + "<br>");
+
+    </script>
+
+</body>
+</html>

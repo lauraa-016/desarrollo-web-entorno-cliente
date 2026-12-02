@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 04 - Días desde el nacimiento</title>
+</head>
+
+<body>
+
+    <h1>Días desde el nacimiento</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let dia = parseInt(window.prompt("Introduce tu día de nacimiento: "));
+        let mes = parseInt(window.prompt("Introduce tu mes de nacimiento: "));
+        let anio = parseInt(window.prompt("Introduce tu año de nacimiento: "));
+
+        let nacimiento = new Date(anio, mes - 1, dia);
+        let ahora2 = new Date();
+
+        if (isNaN(nacimiento.getTime()) || nacimiento > ahora2 ||
+            nacimiento.getDate() != dia ||
+            nacimiento.getMonth() != mes - 1 ||
+            nacimiento.getFullYear() != anio) {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: fecha de nacimiento incorrecta.";
+
+        } else {
+
+            let diferencia = ahora2 - nacimiento;
+            let dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+
+            var fechahoy = ahora2.toLocaleDateString("es-ES");
+
+            document.getElementById("resultado").innerHTML =
+                "Fecha de nacimiento: " + nacimiento.toLocaleDateString("es-ES") +
+                "<br>Fecha de hoy: " + fechahoy +
+                "<br>Días transcurridos: " + dias;
+
+        }
+
+    </script>
+
+</body>
+</html>
