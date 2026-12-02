@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 05 - Reload</title>
+</head>
+
+<body>
+
+    <h1>Cargar y recargar una página web</h1>
+
+    <label>Introduce una URL:</label>
+
+    <input type="text" id="url" placeholder="https://www.google.es">
+
+    <button onclick="myFunction()">Cargar página</button>
+    <button onclick="recargar()">Recargar página</button>
+
+    <script>
+
+        function myFunction() {
+
+            let url = document.getElementById("url").value;
+
+            if (url != "") {
+
+                location.assign(url);
+
+            } else {
+
+                window.alert("Introduce una URL.");
+
+            }
+
+        }
+
+        function recargar() {
+
+            window.location.reload();
+
+        }
+
+    </script>
+
+</body>
+</html>

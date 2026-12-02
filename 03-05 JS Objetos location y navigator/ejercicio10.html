@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 10 - Google Maps</title>
+</head>
+
+<body>
+
+    <h1>Mostrar ubicación en Google Maps</h1>
+
+    <p id="demo"></p>
+
+    <iframe id="mapa" width="500" height="400"></iframe>
+
+    <script>
+
+        if (navigator.geolocation) {
+
+            navigator.geolocation.getCurrentPosition(showPosition, showError);
+
+        } else {
+
+            document.getElementById("demo").innerHTML =
+                "Geolocation is not supported by this browser.";
+
+        }
+
+        function showPosition(position) {
+
+            let latitud = position.coords.latitude;
+            let longitud = position.coords.longitude;
+
+            document.getElementById("demo").innerHTML =
+                "Latitude: " + latitud + "<br>" +
+                "Longitude: " + longitud;
+
+            let url = "https://www.google.es/maps?q=" +
+                latitud + "," + longitud + "&z=15&output=embed";
+
+            document.getElementById("mapa").contentWindow.location.assign(url);
+
+        }
+
+        function showError(error) {
+
+            document.getElementById("demo").innerHTML =
+                "Error al obtener la ubicación: " + error.message;
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 11 - Zoom Google Maps</title>
+</head>
+
+<body>
+
+    <h1>Google Maps con zoom</h1>
+
+    <p id="demo"></p>
+
+    <button onclick="aumentarZoom()">Aumentar zoom</button>
+    <button onclick="disminuirZoom()">Disminuir zoom</button>
+
+    <p id="nivelZoom"></p>
+
+    <iframe id="mapa" width="500" height="400"></iframe>
+
+    <script>
+
+        var latitud;
+        var longitud;
+        var zoom = 15;
+
+        if (navigator.geolocation) {
+
+            navigator.geolocation.getCurrentPosition(showPosition, showError);
+
+        } else {
+
+            document.getElementById("demo").innerHTML =
+                "Geolocation is not supported by this browser.";
+
+        }
+
+        function showPosition(position) {
+
+            latitud = position.coords.latitude;
+            longitud = position.coords.longitude;
+
+            document.getElementById("demo").innerHTML =
+                "Latitude: " + latitud + "<br>" +
+                "Longitude: " + longitud;
+
+            cargarMapa();
+
+        }
+
+        function cargarMapa() {
+
+            if (latitud == undefined || longitud == undefined) {
+
+                return;
+
+            }
+
+            let url = "https://www.google.es/maps?q=" +
+                latitud + "," + longitud +
+                "&z=" + zoom + "&output=embed";
+
+            document.getElementById("mapa").src = url;
+
+            document.getElementById("nivelZoom").innerHTML =
+                "Nivel de zoom: " + zoom;
+
+        }
+
+        function aumentarZoom() {
+
+            if (zoom < 20) {
+
+                zoom++;
+                cargarMapa();
+
+            }
+
+        }
+
+        function disminuirZoom() {
+
+            if (zoom > 1) {
+
+                zoom--;
+                cargarMapa();
+
+            }
+
+        }
+
+        function showError(error) {
+
+            document.getElementById("demo").innerHTML =
+                "Error al obtener la ubicación: " + error.message;
+
+        }
+
+    </script>
+
+</body>
+</html>

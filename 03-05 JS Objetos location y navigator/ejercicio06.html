@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 06 - Replace</title>
+</head>
+
+<body>
+
+    <h1>Métodos del objeto Location</h1>
+
+    <label>Introduce una URL:</label>
+
+    <input type="text" id="url" placeholder="https://www.google.es">
+
+    <button onclick="myFunction()">Cargar página</button>
+    <button onclick="recargar()">Recargar página</button>
+    <button onclick="reemplazar()">Reemplazar página</button>
+
+    <script>
+
+        function myFunction() {
+
+            let url = document.getElementById("url").value;
+
+            if (url != "") {
+
+                location.assign(url);
+
+            } else {
+
+                window.alert("Introduce una URL.");
+
+            }
+
+        }
+
+        function recargar() {
+
+            window.location.reload();
+
+        }
+
+        function reemplazar() {
+
+            let url = document.getElementById("url").value;
+
+            if (url != "") {
+
+                window.location.replace(url);
+
+            } else {
+
+                window.alert("Introduce una URL.");
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
