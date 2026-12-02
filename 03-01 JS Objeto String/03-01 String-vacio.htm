@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="HandheldFriendly" content="True" />
+    <meta name="MobileOptimized" content="320" />
+    <meta name="viewport" content="width=device-width, target-densitydpi=160dpi, initial-scale=1" />
+    <title>Practica 03-01 String</title>
+</head>
+
+<body>
+
+    <h1>Nombre: Laura de la Mata Mangas</h1>
+    <h1>Fecha: 09/10/2026</h1>
+    <h2>Strings Ejemplos</h2>
+
+    <script language="JavaScript">
+
+        document.write("<h3>Ejemplo length charAt charCodeAt</h3>");
+
+        var a = prompt("Dime algo");
+        document.write(a + " tiene un tamaño " + a.length);
+        document.write("<br>");
+        document.write(a + " el caracter 3 es " + a.charAt(3));
+        document.write("<br>");
+        document.write(a + " el codigo Unicode del caracter 3 es " + a.charCodeAt(3));
+
+
+        document.write("<h3>Ejemplo concat fromCharCode indexOf lastIndexOf</h3>");
+
+        var b = prompt("Introduce la primera cadena");
+        var c = prompt("Introduce la segunda cadena");
+
+        document.write(b.concat(c));
+        document.write("<br>");
+
+        var numero = prompt("Introduce un numero para obtener su caracter Unicode");
+
+        if (isNaN(numero) || numero == "") {
+            document.write("Error: debes introducir un numero");
+        } else {
+            document.write("El caracter Unicode es: " + String.fromCharCode(Number(numero)));
+        }
+
+        document.write("<br>");
+
+        var buscar = prompt("Introduce la cadena que quieres buscar");
+        var texto = prompt("Introduce el texto donde buscar");
+
+        document.write("Primera aparicion: " + texto.indexOf(buscar));
+        document.write("<br>");
+
+        document.write("Ultima aparicion: " + texto.lastIndexOf(buscar));
+        document.write("<br>");
+
+
+        document.write("<h3>Ejemplo match replace</h3>");
+
+        var cadena = "Los temas son tema 1, tema 3, tema 5 y tema 6";
+        var expresion = /(tema \d+)/i;
+        var hallado = cadena.match(expresion);
+
+        document.write(cadena);
+        document.write("<br>");
+        document.write("Expresion: " + expresion);
+        document.write("<br>");
+        document.write("Expresion encontrada: " + hallado[1]);
+
+        document.write("<br>");
+
+        var primera = prompt("Introduce el texto que quieres reemplazar");
+        var segunda = prompt("Introduce el texto donde quieres reemplazarlo");
+        var reemplazo = prompt("Introduce el nuevo texto");
+
+        document.write(segunda.replace(primera, reemplazo));
+        document.write("<br>");
+
+
+        document.write("<h3>Ejemplo search slice split</h3>");
+
+        var d = prompt("Introduce una cadena para buscar una palabra");
+        var palabra = prompt("Introduce la palabra que quieres buscar");
+
+        document.write("La palabra esta en la posicion: " + d.search(palabra));
+        document.write("<br>");
+
+        var e = prompt("Introduce una cadena para extraer su mitad");
+
+        var mitad = Math.floor(e.length / 2);
+
+        document.write("La mitad de la cadena es: " + e.slice(0, mitad));
+        document.write("<br>");
+
+        var f = prompt("Introduce una frase para dividirla en palabras");
+
+        var arrayf = f.split(" ");
+
+        document.write("Las palabras son: " + arrayf);
+        document.write("<br>");
+
+
+        document.write("<h3>Ejemplo substr substring</h3>");
+
+        var g = prompt("Introduce una cadena para utilizar substr");
+
+        document.write("Los 5 caracteres a partir de la posicion 5 son: " + g.substr(5, 5));
+        document.write("<br>");
+
+        var h = prompt("Introduce una cadena para utilizar substring");
+
+        document.write("Los caracteres desde la posicion 5 hasta la 9 son: " + h.substring(5, 10));
+        document.write("<br>");
+
+
+        document.write("<h3>Ejemplo toUpperCase toLowerCase</h3>");
+
+        var i = prompt("Introduce una cadena para convertirla");
+
+        document.write("En mayusculas: " + i.toUpperCase());
+        document.write("<br>");
+        document.write("En minusculas: " + i.toLowerCase());
+        document.write("<br>");
+
+
+        document.write("<h3>Ejemplo split y negrita</h3>");
+
+        var letra = prompt("Introduce la cadena que quieres buscar");
+        var frase = prompt("Introduce el texto donde quieres buscarla");
+
+        var partes = frase.split(letra);
+
+        for (var j = 0; j < partes.length; j++) {
+
+            document.write(partes[j]);
+
+            if (j < partes.length - 1) {
+                document.write("<b>" + letra + "</b>");
+            }
+
+        }
+
+    </script>
+
+    <h1>Strings Ejercicios</h1>
+
+    <br><br>1. Toma una entrada con window.prompt() y muestra su tamaño.
+    <br><br>2. Toma una entrada con window.prompt() y muestra el caracter que esta en la mitad con charAt().
+    <br><br>3. Modifica el anterior para que muestre tambien su codigo Unicode.
+    <br><br>4. Toma dos entradas con window.prompt() y unelas.
+    <br><br>5. Toma un numero y muestra su caracter Unicode asociado con fromCharCode().
+    <br><br>6. Toma dos entradas con window.prompt() y busca la primera aparicion de la primera entrada en la segunda con indexOf().
+    <br><br>7. Toma dos entradas con window.prompt() y busca la ultima aparicion de la primera entrada en la segunda con lastIndexOf().
+    <br><br>8. Ejecuta el siguiente codigo y explica que hace la variable expresion y hallado con match().
+
+    <script>
+        /*
+        cadena = "Los temas son tema 1, tema 3, tema 5 y tema 6";
+        expresion = /(tema \d+)/i;
+        hallado = cadena.match(expresion);
+        document.write(cadena + "<br> expresion en " + hallado[1]);
+        */
+    </script>
+
+    <br><br>9. Toma dos entradas con window.prompt() y reemplaza la primera en la segunda con replace().
+    <br><br>10. search() Busca una subcadena en la cadena y devuelve la posicion donde se encontro.
+    <br><br>11. Toma una entrada con window.prompt() y extrae la mitad de la cadena con slice().
+    <br><br>12. Toma una entrada con window.prompt() y divide una cadena en un array de subcadenas con split().
+    <br><br>13. Toma una entrada con window.prompt() y con substr() extrae los primeros 5 caracteres a partir de la posicion 5.
+    <br><br>14. Toma una entrada con window.prompt() y con substring() extrae los caracteres desde la posicion 5 hasta la 10.
+    <br><br>15. Toma una entrada con window.prompt() y ponla en minusculas y mayusculas con toLowerCase() y toUpperCase().
+    <br><br>16. Modifica el ejercicio 7 con split() para poner en negrita la cadena buscada.
+    Ejemplo: 'm' 'limon' resultado li<b>m</b>on.
+
+</body>
+
+</html>
