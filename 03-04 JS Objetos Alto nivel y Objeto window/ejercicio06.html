@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 06 - Intervalos</title>
+</head>
+
+<body>
+
+    <h1>SetInterval y ClearInterval</h1>
+
+    <button type="button" onclick="parar()">Parar</button>
+    <button type="button" onclick="iniciar()">Iniciar</button>
+
+    <div id="holasID"></div>
+
+    <script>
+
+        var driverIntervalo = null;
+
+        function dihola(valor) {
+
+            document.getElementById("holasID").innerHTML += "Hello<br>";
+
+        }
+
+        function iniciar() {
+
+            if (driverIntervalo == null) {
+
+                driverIntervalo = setInterval(dihola, 500, "valor");
+
+            }
+
+        }
+
+        function parar() {
+
+            clearInterval(driverIntervalo);
+            driverIntervalo = null;
+
+        }
+
+    </script>
+
+</body>
+</html>

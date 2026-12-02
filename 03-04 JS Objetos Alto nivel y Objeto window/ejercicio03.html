@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 03 - Estado de la ventana</title>
+</head>
+
+<body>
+
+    <h1>Comprobar el estado de una ventana</h1>
+
+    <button onclick="abrirVentana()">Abrir ventana</button>
+    <button onclick="cerrarVentana()">Cerrar ventana</button>
+    <button onclick="comprobarVentana()">Comprobar estado</button>
+
+    <p id="resultado"></p>
+
+    <script>
+
+        var subVentana;
+
+        function abrirVentana() {
+
+            let alto = parseInt(window.prompt("Introduce la altura: "));
+            let ancho = parseInt(window.prompt("Introduce la anchura: "));
+
+            subVentana = window.open(
+                "nueva.html",
+                "nueva",
+                "height=" + alto + ",width=" + ancho
+            );
+
+        }
+
+        function cerrarVentana() {
+
+            if (subVentana && !subVentana.closed) {
+
+                subVentana.close();
+
+            }
+
+        }
+
+        function comprobarVentana() {
+
+            if (subVentana && !subVentana.closed) {
+
+                document.getElementById("resultado").innerHTML =
+                    "La ventana está abierta.";
+
+            } else {
+
+                document.getElementById("resultado").innerHTML =
+                    "La ventana está cerrada.";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

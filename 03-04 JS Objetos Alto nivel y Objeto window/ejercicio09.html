@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 09 - Intervalo personalizado</title>
+</head>
+
+<body>
+
+    <h1>The Window Object</h1>
+    <h2>The setInterval() and clearInterval() Methods</h2>
+
+    <button onclick="stopColor()">Stop</button>
+    <button onclick="iniciarIntervalo()">Start</button>
+
+    <script>
+
+        var myInterval;
+
+        function iniciarIntervalo() {
+
+            let intervalo = parseInt(window.prompt(
+                "Introduce el intervalo en milisegundos: "
+            ));
+
+            if (isNaN(intervalo) || intervalo <= 0) {
+
+                window.alert("Error: introduce un intervalo válido.");
+
+            } else {
+
+                clearInterval(myInterval);
+                myInterval = setInterval(setColor, intervalo);
+
+            }
+
+        }
+
+        function setColor() {
+
+            let x = document.body;
+
+            if (x.style.backgroundColor == "yellow") {
+
+                x.style.backgroundColor = "pink";
+
+            } else {
+
+                x.style.backgroundColor = "yellow";
+
+            }
+
+        }
+
+        function stopColor() {
+
+            clearInterval(myInterval);
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 05 - Alert y Confirm</title>
+</head>
+
+<body>
+
+    <h1>Ventanas emergentes</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        window.alert("ALERTA Te estan Robando el banco");
+
+        let respuesta = window.confirm("Estas de acuerdo?");
+
+        if (respuesta) {
+
+            document.getElementById("resultado").innerHTML =
+                "De acuerdo";
+
+        } else {
+
+            document.getElementById("resultado").innerHTML =
+                "No estoy de acuerdo";
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 08 - Cambiar color</title>
+</head>
+
+<body>
+
+    <h1>The Window Object</h1>
+    <h2>The setInterval() and clearInterval() Methods</h2>
+
+    <button onclick="stopColor()">Stop</button>
+    <button onclick="iniciarIntervalo()">Start</button>
+
+    <script>
+
+        var myInterval;
+
+        function iniciarIntervalo() {
+
+            clearInterval(myInterval);
+            myInterval = setInterval(setColor, 500);
+
+        }
+
+        iniciarIntervalo();
+
+        function setColor() {
+
+            let x = document.body;
+
+            if (x.style.backgroundColor == "yellow") {
+
+                x.style.backgroundColor = "pink";
+
+            } else {
+
+                x.style.backgroundColor = "yellow";
+
+            }
+
+        }
+
+        function stopColor() {
+
+            clearInterval(myInterval);
+
+        }
+
+    </script>
+
+</body>
+</html>

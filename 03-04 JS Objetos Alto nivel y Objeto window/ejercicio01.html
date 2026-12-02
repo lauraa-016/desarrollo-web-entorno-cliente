@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 01 - Abrir ventana</title>
+</head>
+
+<body>
+
+    <h1>Abrir una nueva ventana</h1>
+
+    <button onclick="abrirVentana()">Abrir ventana</button>
+
+    <script>
+
+        function abrirVentana() {
+
+            let alto = parseInt(window.prompt("Introduce la altura: "));
+            let ancho = parseInt(window.prompt("Introduce la anchura: "));
+
+            var subVentana = window.open(
+                "nueva.html",
+                "nueva",
+                "height=" + alto + ",width=" + ancho
+            );
+
+        }
+
+    </script>
+
+</body>
+</html>

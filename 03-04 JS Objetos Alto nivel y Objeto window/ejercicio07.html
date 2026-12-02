@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 07 - Hora cada segundo</title>
+</head>
+
+<body>
+
+    <h1>Mostrar la hora cada segundo</h1>
+
+    <button type="button" onclick="parar()">Parar</button>
+    <button type="button" onclick="iniciar()">Iniciar</button>
+
+    <div id="holasID"></div>
+
+    <script>
+
+        var driverIntervalo = null;
+
+        function dihola() {
+
+            const date = new Date();
+
+            document.getElementById("holasID").innerHTML +=
+                "<br>Hello " + date.toLocaleTimeString();
+
+        }
+
+        function iniciar() {
+
+            if (driverIntervalo == null) {
+
+                driverIntervalo = setInterval(dihola, 1000);
+
+            }
+
+        }
+
+        function parar() {
+
+            clearInterval(driverIntervalo);
+            driverIntervalo = null;
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 02 - Cerrar ventana</title>
+</head>
+
+<body>
+
+    <h1>Abrir y cerrar una ventana</h1>
+
+    <button onclick="abrirVentana()">Abrir ventana</button>
+    <button onclick="cerrarVentana()">Cerrar ventana</button>
+
+    <script>
+
+        var subVentana;
+
+        function abrirVentana() {
+
+            let alto = parseInt(window.prompt("Introduce la altura: "));
+            let ancho = parseInt(window.prompt("Introduce la anchura: "));
+
+            subVentana = window.open(
+                "nueva.html",
+                "nueva",
+                "height=" + alto + ",width=" + ancho
+            );
+
+        }
+
+        function cerrarVentana() {
+
+            if (subVentana && !subVentana.closed) {
+
+                subVentana.close();
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

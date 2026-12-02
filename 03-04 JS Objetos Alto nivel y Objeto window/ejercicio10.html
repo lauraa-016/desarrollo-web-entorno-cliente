@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 10 - Intervalo y colores</title>
+</head>
+
+<body>
+
+    <h1>The Window Object</h1>
+    <h2>The setInterval() and clearInterval() Methods</h2>
+
+    <button onclick="stopColor()">Stop</button>
+    <button onclick="iniciarIntervalo()">Start</button>
+
+    <script>
+
+        var myInterval;
+        var color1;
+        var color2;
+        var cambiar = false;
+
+        function iniciarIntervalo() {
+
+            let entrada = window.prompt(
+                "Introduce el intervalo y los dos colores separados por comas.\n" +
+                "Ejemplo: 1000,red,blue"
+            );
+
+            if (entrada == null) {
+
+                return;
+
+            }
+
+            // Separo los tres valores introducidos.
+            let datos = entrada.split(",");
+
+            if (datos.length != 3) {
+
+                window.alert("Error: debes introducir tres valores.");
+
+                return;
+
+            }
+
+            let intervalo = parseInt(datos[0]);
+            color1 = datos[1].trim();
+            color2 = datos[2].trim();
+
+            if (isNaN(intervalo) || intervalo <= 0 ||
+                !CSS.supports("color", color1) ||
+                !CSS.supports("color", color2)) {
+
+                window.alert("Error: intervalo o colores incorrectos.");
+
+            } else {
+
+                clearInterval(myInterval);
+                myInterval = setInterval(setColor, intervalo);
+
+            }
+
+        }
+
+        function setColor() {
+
+            let x = document.body;
+
+            if (cambiar) {
+
+                x.style.backgroundColor = color1;
+
+            } else {
+
+                x.style.backgroundColor = color2;
+
+            }
+
+            cambiar = !cambiar;
+
+        }
+
+        function stopColor() {
+
+            clearInterval(myInterval);
+
+        }
+
+    </script>
+
+</body>
+</html>

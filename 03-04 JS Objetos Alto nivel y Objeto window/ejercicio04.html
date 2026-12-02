@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 04 - Propiedades de una ventana</title>
+</head>
+
+<body>
+
+    <h1>Propiedades de una ventana</h1>
+
+    <button onclick="abrirVentana()">Introducir URL</button>
+    <button onclick="mostrarPropiedades()">Mostrar propiedades</button>
+
+    <p id="resultado"></p>
+
+    <script>
+
+        var subVentana;
+
+        function abrirVentana() {
+
+            let url = window.prompt("Introduce una URL: ");
+
+            if (url) {
+
+                subVentana = window.open(url, "nueva");
+
+            }
+
+        }
+
+        function mostrarPropiedades() {
+
+            if (!subVentana || subVentana.closed) {
+
+                document.getElementById("resultado").innerHTML =
+                    "La ventana está cerrada.";
+
+                return;
+
+            }
+
+            let propiedades = ["defaultStatus", "length", "location", "name"];
+            let resultado = "";
+
+            for (let propiedad of propiedades) {
+
+                try {
+
+                    resultado += propiedad + ": " +
+                        subVentana[propiedad] + "<br>";
+
+                } catch (error) {
+
+                    resultado += propiedad +
+                        ": Acceso restringido por el navegador.<br>";
+
+                }
+
+            }
+
+            document.getElementById("resultado").innerHTML = resultado;
+
+        }
+
+    </script>
+
+</body>
+</html>
