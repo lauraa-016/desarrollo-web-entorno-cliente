@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 11 - Número aleatorio</title>
+</head>
+
+<body>
+
+    <h1>Número aleatorio</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let numero = parseInt(window.prompt("Introduce el número máximo: "));
+
+        if (isNaN(numero) || numero < 0) {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: introduce un número válido mayor o igual que 0.";
+
+        } else {
+
+            let aleatorio = Math.round(Math.random() * numero);
+
+            document.getElementById("resultado").innerHTML =
+                "Número aleatorio entre 0 y " + numero +
+                ": " + aleatorio;
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 13 - Formato de números</title>
+</head>
+
+<body>
+
+    <h1>Formato de números y monedas</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let numero = parseFloat(window.prompt("Introduce un número: "));
+
+        if (isNaN(numero)) {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: no has introducido un número.";
+
+        } else {
+
+            let euros = numero.toLocaleString("es-ES", {
+                style: "currency",
+                currency: "EUR"
+            });
+
+            let yenes = numero.toLocaleString("ja-JP", {
+                style: "currency",
+                currency: "JPY"
+            });
+
+            let decimalesMinimo = numero.toLocaleString("es-ES", {
+                minimumFractionDigits: 3
+            });
+
+            let decimalesMinimoMaximo = numero.toLocaleString("es-ES", {
+                minimumFractionDigits: 3,
+                maximumFractionDigits: 3
+            });
+
+            document.getElementById("resultado").innerHTML =
+                "Euros: " + euros +
+                "<br>Yenes: " + yenes +
+                "<br>3 decimales mínimo: " + decimalesMinimo +
+                "<br>3 decimales mínimo y máximo: " + decimalesMinimoMaximo;
+
+        }
+
+    </script>
+
+</body>
+</html>

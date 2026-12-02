@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 09 - Redondeo decimal</title>
+</head>
+
+<body>
+
+    <h1>Redondeo con un decimal</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let numero = parseFloat(window.prompt("Pon un número: "));
+
+        if (isNaN(numero)) {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: no has introducido un número.";
+
+        } else {
+
+            let redondeo = Math.round(numero * 10) / 10;
+
+            document.getElementById("resultado").innerHTML =
+                "Número original: " + numero +
+                "<br>Redondeo con un decimal: " + redondeo;
+
+        }
+
+    </script>
+
+</body>
+</html>

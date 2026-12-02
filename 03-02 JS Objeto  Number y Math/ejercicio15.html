@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 15 - Sistema de ecuaciones</title>
+</head>
+
+<body>
+
+    <h1>Sistema de ecuaciones</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let a1 = parseFloat(window.prompt("Introduce a1: "));
+        let a2 = parseFloat(window.prompt("Introduce a2: "));
+        let b1 = parseFloat(window.prompt("Introduce b1: "));
+        let b2 = parseFloat(window.prompt("Introduce b2: "));
+        let c1 = parseFloat(window.prompt("Introduce c1: "));
+        let c2 = parseFloat(window.prompt("Introduce c2: "));
+
+        if (isNaN(a1) || isNaN(a2) || isNaN(b1) ||
+            isNaN(b2) || isNaN(c1) || isNaN(c2)) {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: introduce números válidos.";
+
+        } else {
+
+            let determinante = a1 * b2 - a2 * b1;
+
+            if (determinante == 0) {
+
+                document.getElementById("resultado").innerHTML =
+                    "El sistema no tiene una solución única.";
+
+            } else {
+
+                let x = (c1 * b2 - c2 * b1) / determinante;
+                let y = (a1 * c2 - a2 * c1) / determinante;
+
+                document.getElementById("resultado").innerHTML =
+                    "x = " + x +
+                    "<br>y = " + y;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

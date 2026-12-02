@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 07 - Funciones inversas</title>
+</head>
+
+<body>
+
+    <h1>Funciones trigonométricas inversas</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let numero = parseFloat(window.prompt("Introduce un número entre 0 y 1: "));
+
+        if (numero >= 0 && numero <= 1) {
+
+            let acos = Math.acos(numero);
+            let asin = Math.asin(numero);
+            let atan = Math.atan(numero);
+
+            document.getElementById("resultado").innerHTML =
+                "Arcocoseno: " + acos +
+                "<br>Arcoseno: " + asin +
+                "<br>Arcotangente: " + atan;
+
+        } else {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: el número debe estar entre 0 y 1.";
+
+        }
+
+    </script>
+
+</body>
+</html>

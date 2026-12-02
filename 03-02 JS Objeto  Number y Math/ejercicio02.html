@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 02 - Hipotenusa</title>
+</head>
+
+<body>
+
+    <h1>Cálculo de la hipotenusa</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let cateto1 = parseFloat(window.prompt("Introduce el primer cateto: "));
+        let cateto2 = parseFloat(window.prompt("Introduce el segundo cateto: "));
+
+        let hipotenusa = Math.sqrt(cateto1 ** 2 + cateto2 ** 2);
+
+        document.getElementById("resultado").innerHTML =
+            "La hipotenusa es: " + hipotenusa;
+
+    </script>
+
+</body>
+</html>

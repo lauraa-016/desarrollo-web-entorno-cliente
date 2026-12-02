@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 04 - Logaritmos</title>
+</head>
+
+<body>
+
+    <h1>Cálculo de logaritmos</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let numero = parseFloat(window.prompt("Introduce un número: "));
+
+        if (numero > 0) {
+
+            let neperiano = Math.log(numero);
+            let base2 = Math.log(numero) / Math.LN2;
+            let base10 = Math.log(numero) / Math.LN10;
+
+            document.getElementById("resultado").innerHTML =
+                "Logaritmo neperiano: " + neperiano +
+                "<br>Logaritmo base 2: " + base2 +
+                "<br>Logaritmo base 10: " + base10;
+
+        } else {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: el número debe ser mayor que 0.";
+
+        }
+
+    </script>
+
+</body>
+</html>

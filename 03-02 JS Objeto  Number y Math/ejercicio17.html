@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 17 - Cálculo del pH</title>
+
+    <style>
+
+        table {
+            border-collapse: collapse;
+            text-align: center;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 15px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>Cálculo del pH</h1>
+
+    <p id="error"></p>
+
+    <table id="tabla" style="display: none;">
+
+        <tr>
+            <th>Concentración de iones</th>
+            <th>pH</th>
+            <th>Tipo de solución</th>
+        </tr>
+
+        <tr id="fila">
+            <td id="iones"></td>
+            <td id="ph"></td>
+            <td id="tipo"></td>
+        </tr>
+
+    </table>
+
+    <script>
+
+        let entrada = window.prompt("Introduce la concentración de iones de hidrógeno: ");
+
+        let iones = parseFloat(entrada.replace(",", "."));
+
+        if (isNaN(iones) || iones <= 0) {
+
+            document.getElementById("error").innerHTML =
+                "Error: introduce una concentración válida mayor que 0.";
+
+        } else {
+
+            let ph = -Math.log10(iones);
+            let tipo;
+            let color;
+
+            if (ph < 7) {
+
+                tipo = "Ácida";
+
+            } else if (ph == 7) {
+
+                tipo = "Neutra";
+
+            } else {
+
+                tipo = "Básica";
+
+            }
+
+            // Asigno un color según el valor del pH.
+            if (ph <= 3) {
+
+                color = "#ff0000";
+
+            } else if (ph <= 4) {
+
+                color = "#ff8000";
+
+            } else if (ph <= 5) {
+
+                color = "#ffb000";
+
+            } else if (ph < 7) {
+
+                color = "#ffff00";
+
+            } else if (ph == 7) {
+
+                color = "#00cc00";
+
+            } else if (ph <= 9) {
+
+                color = "#00d5a0";
+
+            } else if (ph <= 11) {
+
+                color = "#00aaff";
+
+            } else if (ph <= 13) {
+
+                color = "#0055ff";
+
+            } else {
+
+                color = "#0000cc";
+
+            }
+
+            document.getElementById("iones").innerHTML = iones;
+            document.getElementById("ph").innerHTML = ph.toFixed(2);
+            document.getElementById("tipo").innerHTML = tipo;
+
+            document.getElementById("fila").style.backgroundColor = color;
+
+            if (ph <= 3 || ph > 11) {
+
+                document.getElementById("fila").style.color = "white";
+
+            }
+
+            document.getElementById("tabla").style.display = "table";
+
+        }
+
+    </script>
+
+</body>
+</html>

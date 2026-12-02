@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 10 - Máximo y mínimo</title>
+</head>
+
+<body>
+
+    <h1>Máximo y mínimo</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let numeros = [];
+        let numero;
+
+        do {
+
+            numero = parseFloat(window.prompt("Introduce un número (0 para terminar): "));
+
+            if (isNaN(numero)) {
+
+                window.alert("Error: introduce un número válido.");
+
+            } else if (numero != 0) {
+
+                numeros.push(numero);
+
+            }
+
+        } while (numero != 0);
+
+        if (numeros.length > 0) {
+
+            let minimo = Math.min(...numeros);
+            let maximo = Math.max(...numeros);
+
+            document.getElementById("resultado").innerHTML =
+                "Mínimo: " + minimo +
+                "<br>Máximo: " + maximo;
+
+        } else {
+
+            document.getElementById("resultado").innerHTML =
+                "No se han introducido números.";
+
+        }
+
+    </script>
+
+</body>
+</html>

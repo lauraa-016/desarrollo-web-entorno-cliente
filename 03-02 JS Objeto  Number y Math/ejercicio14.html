@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 14 - Ecuación de segundo grado</title>
+</head>
+
+<body>
+
+    <h1>Ecuación de segundo grado</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let a = parseFloat(window.prompt("Introduce el valor de a: "));
+        let b = parseFloat(window.prompt("Introduce el valor de b: "));
+        let c = parseFloat(window.prompt("Introduce el valor de c: "));
+
+        if (isNaN(a) || isNaN(b) || isNaN(c)) {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: introduce números válidos.";
+
+        } else if (a == 0) {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: a no puede ser 0.";
+
+        } else {
+
+            let discriminante = b ** 2 - 4 * a * c;
+
+            if (discriminante < 0) {
+
+                document.getElementById("resultado").innerHTML =
+                    "La ecuación no tiene soluciones reales.";
+
+            } else {
+
+                let x1 = (-b + Math.sqrt(discriminante)) / (2 * a);
+                let x2 = (-b - Math.sqrt(discriminante)) / (2 * a);
+
+                document.getElementById("resultado").innerHTML =
+                    "Primera solución: " + x1 +
+                    "<br>Segunda solución: " + x2;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

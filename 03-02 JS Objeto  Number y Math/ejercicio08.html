@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 08 - Redondeos</title>
+</head>
+
+<body>
+
+    <h1>Techo, suelo y redondeo</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let num_string = window.prompt("Pon un número: ");
+        let num_num = parseInt(num_string);
+
+        if (isNaN(num_num)) {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: no has introducido un número.";
+
+        } else {
+
+            let techo = Math.ceil(num_num);
+            let suelo = Math.floor(num_num);
+            let redondeo = Math.round(num_num);
+
+            document.getElementById("resultado").innerHTML =
+                "Techo: " + techo +
+                "<br>Suelo: " + suelo +
+                "<br>Redondeo: " + redondeo;
+
+        }
+
+    </script>
+
+</body>
+</html>

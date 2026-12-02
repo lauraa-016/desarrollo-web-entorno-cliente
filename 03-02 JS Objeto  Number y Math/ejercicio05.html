@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 05 - Grados a radianes</title>
+</head>
+
+<body>
+
+    <h1>Conversión de grados a radianes</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let grados = parseFloat(window.prompt("Introduce un ángulo entre 0 y 360: "));
+
+        if (grados >= 0 && grados <= 360) {
+
+            let radianes = (grados / 180) * Math.PI;
+
+            document.getElementById("resultado").innerHTML =
+                "Grados: " + grados +
+                "<br>Radianes: " + radianes;
+
+        } else {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: el ángulo debe estar entre 0 y 360.";
+
+        }
+
+    </script>
+
+</body>
+</html>

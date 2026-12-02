@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 16 - Figuras geométricas</title>
+</head>
+
+<body>
+
+    <h1>Área y volumen de figuras geométricas</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let opcion = parseInt(window.prompt(
+            "Selecciona una figura:\n" +
+            "1. Cubo\n" +
+            "2. Ortoedro\n" +
+            "3. Esfera\n" +
+            "4. Cilindro\n" +
+            "5. Cono\n" +
+            "6. Pirámide"
+        ));
+
+        let figura;
+        let area;
+        let volumen;
+        let a, b, c, r, h, g, ap;
+
+        switch (opcion) {
+
+            case 1:
+
+                figura = "Cubo";
+
+                a = parseFloat(window.prompt("Introduce el lado: "));
+
+                area = 6 * a ** 2;
+                volumen = a ** 3;
+
+                break;
+
+            case 2:
+
+                figura = "Ortoedro";
+
+                a = parseFloat(window.prompt("Introduce el ancho: "));
+                b = parseFloat(window.prompt("Introduce el largo: "));
+                c = parseFloat(window.prompt("Introduce la altura: "));
+
+                area = 2 * (a * b + a * c + b * c);
+                volumen = a * b * c;
+
+                break;
+
+            case 3:
+
+                figura = "Esfera";
+
+                r = parseFloat(window.prompt("Introduce el radio: "));
+
+                area = 4 * Math.PI * r ** 2;
+                volumen = (4 / 3) * Math.PI * r ** 3;
+
+                break;
+
+            case 4:
+
+                figura = "Cilindro";
+
+                r = parseFloat(window.prompt("Introduce el radio: "));
+                h = parseFloat(window.prompt("Introduce la altura: "));
+
+                area = 2 * Math.PI * r * (r + h);
+                volumen = Math.PI * r ** 2 * h;
+
+                break;
+
+            case 5:
+
+                figura = "Cono";
+
+                r = parseFloat(window.prompt("Introduce el radio: "));
+                h = parseFloat(window.prompt("Introduce la altura: "));
+
+                // Calculo la generatriz mediante el teorema de Pitágoras.
+                g = Math.sqrt(r ** 2 + h ** 2);
+
+                area = Math.PI * r * (r + g);
+                volumen = (Math.PI * r ** 2 * h) / 3;
+
+                break;
+
+            case 6:
+
+                figura = "Pirámide";
+
+                a = parseFloat(window.prompt("Introduce el lado de la base: "));
+                h = parseFloat(window.prompt("Introduce la altura: "));
+
+                // Calculo la apotema de la pirámide.
+                ap = Math.sqrt(h ** 2 + (a / 2) ** 2);
+
+                area = a ** 2 + (4 * a * ap) / 2;
+                volumen = (a ** 2 * h) / 3;
+
+                break;
+
+            default:
+
+                figura = "Error";
+
+                break;
+
+        }
+
+        if (figura == "Error") {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: opción incorrecta.";
+
+        } else if (isNaN(area) || isNaN(volumen)) {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: introduce dimensiones válidas.";
+
+        } else {
+
+            document.getElementById("resultado").innerHTML =
+                "Figura: " + figura +
+                "<br>Área: " + area +
+                "<br>Volumen: " + volumen;
+
+        }
+
+    </script>
+
+</body>
+</html>

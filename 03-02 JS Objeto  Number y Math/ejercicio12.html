@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 12 - Representación de números</title>
+</head>
+
+<body>
+
+    <h1>Representación de números</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let numero = parseFloat(window.prompt("Introduce un número: "));
+
+        if (isNaN(numero)) {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: no has introducido un número.";
+
+        } else {
+
+            document.getElementById("resultado").innerHTML =
+                "Base 2: " + numero.toString(2) +
+                "<br>Base 8: " + numero.toString(8) +
+                "<br>Base 16: " + numero.toString(16) +
+                "<br>Notación exponencial: " + numero.toExponential() +
+                "<br>10 decimales: " + numero.toFixed(10) +
+                "<br>Longitud 8: " + numero.toPrecision(8);
+
+        }
+
+    </script>
+
+</body>
+</html>

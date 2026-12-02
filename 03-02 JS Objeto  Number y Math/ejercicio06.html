@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 06 - Funciones trigonométricas</title>
+</head>
+
+<body>
+
+    <h1>Funciones trigonométricas</h1>
+    <p id="resultado"></p>
+
+    <script>
+
+        let grados = parseFloat(window.prompt("Introduce un ángulo entre 0 y 360: "));
+
+        if (grados >= 0 && grados <= 360) {
+
+            let radianes = (grados / 180) * Math.PI;
+
+            let coseno = Math.cos(radianes);
+            let seno = Math.sin(radianes);
+            let tangente = Math.tan(radianes);
+
+            document.getElementById("resultado").innerHTML =
+                "Radianes: " + radianes +
+                "<br>Coseno: " + coseno +
+                "<br>Seno: " + seno +
+                "<br>Tangente: " + tangente;
+
+        } else {
+
+            document.getElementById("resultado").innerHTML =
+                "Error: el ángulo debe estar entre 0 y 360.";
+
+        }
+
+    </script>
+
+</body>
+</html>
