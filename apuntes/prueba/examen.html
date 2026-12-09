@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen DWEC Tema 3</title>
+
+    <!-- Libreria Date.js -->
+    <script src="datejs/core.js"></script>
+    <script src="datejs/date.js"></script>
+    <script src="datejs/parser.js"></script>
+    <script src="datejs/extras.js"></script>
+    <script src="datejs/sugarpak.js"></script>
+    <script src="datejs/time.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+        }
+
+        section {
+            border: 1px solid #999;
+            padding: 15px;
+            margin-bottom: 25px;
+        }
+
+        input,
+        button {
+            margin: 5px;
+            padding: 6px;
+        }
+
+        .resultado {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #eeeeee;
+        }
+
+        img {
+            width: 65px;
+            height: 90px;
+            object-fit: contain;
+            margin: 4px;
+        }
+
+        #zonaImagenes img {
+            width: 80px;
+            height: 110px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Laura de la Mata Mangas</h1>
+
+    <!-- EJERCICIO 1 -->
+    <section>
+        <h2>Ejercicio 1</h2>
+
+        <form>
+            <label>Año:</label>
+            <input type="number" id="anio1">
+
+            <label>Mes:</label>
+            <input type="number" id="mes1" min="1" max="12">
+
+            <label>Día:</label>
+            <input type="number" id="dia1" min="1" max="31">
+
+            <button type="button" onclick="ejercicio1()">Calcular</button>
+        </form>
+
+        <div id="resultado1" class="resultado"></div>
+    </section>
+
+
+    <!-- EJERCICIO 2 -->
+    <section>
+        <h2>Ejercicio 2</h2>
+
+        <button type="button" onclick="cronometro()">Iniciar / Parar</button>
+
+        <div id="cronometro" class="resultado">0.0</div>
+        <div id="resultado2" class="resultado"></div>
+    </section>
+
+
+    <!-- EJERCICIO 3 -->
+    <section>
+        <h2>Ejercicio 3</h2>
+
+        <form>
+            <label>Latitud:</label>
+            <input type="number" id="latitud" step="any">
+
+            <label>Longitud:</label>
+            <input type="number" id="longitud" step="any">
+
+            <button type="button" onclick="ejercicio3()">Calcular distancia</button>
+        </form>
+
+        <div id="resultado3" class="resultado"></div>
+    </section>
+
+
+    <!-- EJERCICIO 4 -->
+    <section>
+        <h2>Ejercicio 4</h2>
+
+        <button type="button" onclick="ejercicio4()">Calcular fechas</button>
+
+        <div id="resultado4" class="resultado"></div>
+    </section>
+
+
+    <!-- EJERCICIO 5 -->
+    <section>
+        <h2>Ejercicio 5</h2>
+
+        <form>
+            <label>Introduce números separados por comas:</label>
+            <input type="text" id="numeros">
+
+            <button type="button" onclick="ejercicio5()">Mostrar imágenes</button>
+        </form>
+
+        <div id="resultado5" class="resultado"></div>
+    </section>
+
+
+    <!-- EJERCICIO 6 -->
+    <section>
+        <h2>Ejercicio 6</h2>
+
+        <form>
+            <label>Selecciona un color:</label>
+            <input type="color" id="color" onchange="ejercicio6()">
+        </form>
+
+        <div id="resultado6" class="resultado"></div>
+    </section>
+
+
+    <!-- EJERCICIO 9 -->
+    <section>
+        <h2>Ejercicio 9</h2>
+
+        <button type="button" onclick="generarImagenes()">Generar imágenes</button>
+        <button type="button" onclick="rotarDerecha()">Rotar derecha</button>
+        <button type="button" onclick="rotarIzquierda()">Rotar izquierda</button>
+
+        <div id="zonaImagenes" class="resultado"></div>
+    </section>
+
+
+    <!-- EJERCICIO 10 -->
+    <section>
+        <h2>Ejercicio 10</h2>
+
+        <p>Juego de las siete y media</p>
+
+        <button type="button" id="pedir" onclick="pedirCarta()">Pedir carta</button>
+        <button type="button" id="parar" onclick="parar()">Parar</button>
+        <button type="button" onclick="reiniciar()">Reiniciar</button>
+
+        <div id="cartasJugador" class="resultado"></div>
+
+        <p id="puntuacion">Puntuación: 0</p>
+
+        <div id="resultado10" class="resultado"></div>
+    </section>
+
+
+    <!-- SCRIPTS DE LOS EJERCICIOS -->
+    <script>
+
+        // ==========================================
+        // EJERCICIO 1 - FECHAS
+        // ==========================================
+
+        function ejercicio1() {
+
+            let anio = parseInt(document.getElementById("anio1").value);
+            let mes = parseInt(document.getElementById("mes1").value);
+            let dia = parseInt(document.getElementById("dia1").value);
+
+            let fecha = new Date(anio, mes - 1, dia);
+            let fechaInicial = new Date(1970, 1, 1);
+
+            if (
+                isNaN(anio) || isNaN(mes) || isNaN(dia) ||
+                fecha.getFullYear() !== anio ||
+                fecha.getMonth() !== mes - 1 ||
+                fecha.getDate() !== dia
+            ) {
+                document.getElementById("resultado1").innerHTML =
+                    "Introduce una fecha válida.";
+                return;
+            }
+
+            let diferencia = fecha - fechaInicial;
+
+            let dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+
+            document.getElementById("resultado1").innerHTML =
+                "Han pasado " + dias + " días desde el 01/02/1970.";
+        }
+
+
+        // ==========================================
+        // EJERCICIO 2 - CRONÓMETRO
+        // ==========================================
+
+        let intervalo;
+        let iniciado = false;
+        let tiempoInicial;
+        let tiempoTranscurrido = 0;
+
+        function cronometro() {
+
+            if (!iniciado) {
+
+                tiempoInicial = Date.now() - tiempoTranscurrido;
+
+                intervalo = setInterval(function () {
+
+                    tiempoTranscurrido = Date.now() - tiempoInicial;
+
+                    let decimas = Math.floor(tiempoTranscurrido / 100);
+                    let segundos = (tiempoTranscurrido / 1000).toFixed(1);
+
+                    document.getElementById("cronometro").innerHTML =
+                        segundos;
+
+                }, 100);
+
+                iniciado = true;
+
+                document.getElementById("resultado2").innerHTML = "";
+
+            } else {
+
+                clearInterval(intervalo);
+
+                iniciado = false;
+
+                let segundos = Math.floor(tiempoTranscurrido / 1000);
+                let milisegundos = tiempoTranscurrido % 1000;
+
+                document.getElementById("resultado2").innerHTML =
+                    "Tiempo transcurrido: " +
+                    segundos + " segundos y " +
+                    milisegundos + " milisegundos.";
+            }
+        }
+
+
+        // ==========================================
+        // EJERCICIO 3 - NUMBER / NAVIGATOR
+        // ==========================================
+
+        function ejercicio3() {
+
+            let latitud = parseFloat(document.getElementById("latitud").value);
+            let longitud = parseFloat(document.getElementById("longitud").value);
+
+            if (
+                isNaN(latitud) || isNaN(longitud) ||
+                latitud < -90 || latitud > 90 ||
+                longitud < -180 || longitud > 180
+            ) {
+                document.getElementById("resultado3").innerHTML =
+                    "Introduce coordenadas válidas.";
+                return;
+            }
+
+            if (navigator.geolocation) {
+
+                navigator.geolocation.getCurrentPosition(function (posicion) {
+
+                    let lat2 = posicion.coords.latitude;
+                    let long2 = posicion.coords.longitude;
+
+                    let distancia = Math.sqrt(
+                        Math.pow(latitud - lat2, 2) +
+                        Math.pow(longitud - long2, 2)
+                    );
+
+                    distancia = distancia * 111;
+
+                    document.getElementById("resultado3").innerHTML =
+                        "Tu posición: " + lat2 + ", " + long2 +
+                        "<br>Distancia aproximada: " +
+                        distancia.toFixed(2) + " km";
+
+                }, function () {
+
+                    document.getElementById("resultado3").innerHTML =
+                        "No se ha podido obtener tu ubicación. Comprueba los permisos.";
+
+                });
+
+            } else {
+
+                document.getElementById("resultado3").innerHTML =
+                    "Tu navegador no soporta geolocalización.";
+            }
+        }
+
+
+        // ==========================================
+        // EJERCICIO 4 - LIBRERÍA DATE.JS
+        // ==========================================
+
+
+        function ejercicio4() {
+
+            let hoy = Date.today();
+
+            // 1. Ayer
+            let ayer = hoy.clone().addDays(-1);
+
+
+            // 2. Segundo martes del mes pasado
+            let primerDiaMesPasado = new Date(
+                hoy.getFullYear(),
+                hoy.getMonth() - 1,
+                1
+            );
+
+            let diasHastaMartes = (2 - primerDiaMesPasado.getDay() + 7) % 7;
+
+            let segundoMartes = primerDiaMesPasado.clone()
+                .addDays(diasHastaMartes + 7);
+
+
+            // 3. Primer domingo de octubre
+            let primerDomingo = new Date(
+                hoy.getFullYear(),
+                9,
+                1
+            );
+
+            let diasHastaDomingo = (7 - primerDomingo.getDay()) % 7;
+
+            primerDomingo.addDays(diasHastaDomingo);
+
+
+            // 4. Primer lunes del año pasado
+            let primerLunes = new Date(
+                hoy.getFullYear() - 1,
+                0,
+                1
+            );
+
+            let diasHastaLunes = (8 - primerLunes.getDay()) % 7;
+
+            primerLunes.addDays(diasHastaLunes);
+
+
+            // 5. Fecha dentro de dos años
+            let dosAnios = hoy.clone().addYears(2);
+
+
+            // 6. Fecha de mañana a las 18:30
+            let manana = hoy.clone().addDays(1);
+            manana.setHours(18, 30, 0, 0);
+
+
+            // Mostrar resultados
+            document.getElementById("resultado4").innerHTML =
+                "1. Ayer: " + ayer.toString("dd/MM/yyyy") +
+                "<br>2. Segundo martes del mes pasado: " +
+                segundoMartes.toString("dd/MM/yyyy") +
+                "<br>3. Primer domingo de octubre: " +
+                primerDomingo.toString("dd/MM/yyyy") +
+                "<br>4. Primer lunes del año pasado: " +
+                primerLunes.toString("dd/MM/yyyy") +
+                "<br>5. Dentro de dos años: " +
+                dosAnios.toString("dd/MM/yyyy") +
+                "<br>6. Mañana a las 18:30: " +
+                manana.toString("dd/MM/yyyy HH:mm");
+        }
+
+
+
+        // ==========================================
+        // EJERCICIO 5 - STRINGS
+        // ==========================================
+
+        function ejercicio5() {
+
+            let texto = document.getElementById("numeros").value;
+
+            let arrayNumeros = texto.split(",");
+
+            let resultado = "";
+
+            for (let i = 0; i < arrayNumeros.length; i++) {
+
+                let numero = arrayNumeros[i].trim();
+
+                if (
+                    numero !== "" &&
+                    Number.isInteger(Number(numero)) &&
+                    Number(numero) >= 0 &&
+                    Number(numero) <= 9
+                ) {
+
+                    resultado +=
+                        '<img src="numeros2/' + numero + '.jpg" alt="' +
+                        numero + '">';
+
+                }
+            }
+
+            document.getElementById("resultado5").innerHTML = resultado;
+        }
+
+
+        // ==========================================
+        // EJERCICIO 6 - CONVERSIÓN RGB A HSL
+        // ==========================================
+
+        function ejercicio6() {
+
+            let color = document.getElementById("color").value;
+
+            let r = parseInt(color.substring(1, 3), 16) / 255;
+            let g = parseInt(color.substring(3, 5), 16) / 255;
+            let b = parseInt(color.substring(5, 7), 16) / 255;
+
+            let max = Math.max(r, g, b);
+            let min = Math.min(r, g, b);
+
+            let h = 0;
+            let s = 0;
+            let l = (max + min) / 2;
+
+            if (max !== min) {
+
+                let diferencia = max - min;
+
+                if (l > 0.5) {
+                    s = diferencia / (2 - max - min);
+                } else {
+                    s = diferencia / (max + min);
+                }
+
+                if (max === r) {
+                    h = (g - b) / diferencia;
+
+                    if (g < b) {
+                        h += 6;
+                    }
+
+                } else if (max === g) {
+
+                    h = (b - r) / diferencia + 2;
+
+                } else {
+
+                    h = (r - g) / diferencia + 4;
+                }
+
+                h = h * 60;
+            }
+
+            s = s * 100;
+            l = l * 100;
+
+            document.getElementById("resultado6").innerHTML =
+                "RGB: " + color +
+                "<br>H: " + h.toFixed(2) +
+                "<br>S: " + s.toFixed(2) + "%" +
+                "<br>L: " + l.toFixed(2) + "%" +
+                '<br><div style="background-color:' + color +
+                ';width:100px;height:50px;"></div>';
+        }
+
+
+        // ==========================================
+        // EJERCICIO 9 - IMÁGENES Y ROTACIONES
+        // ==========================================
+
+        let cantidadImagenes = 0;
+        let indiceInicial = 0;
+
+        function generarImagenes() {
+
+            let zona = document.getElementById("zonaImagenes");
+
+            zona.innerHTML = "";
+
+            cantidadImagenes = Math.floor(Math.random() * 7) + 4;
+
+            indiceInicial = document.images.length;
+
+            for (let i = 0; i < cantidadImagenes; i++) {
+
+                let numero = Math.floor(Math.random() * 10);
+
+                zona.innerHTML +=
+                    '<img src="numeros2/' + numero + '.jpg" alt="' +
+                    numero + '">';
+            }
+        }
+
+
+        function rotarDerecha() {
+
+            if (cantidadImagenes === 0) {
+                return;
+            }
+
+            let ultima = document.images[indiceInicial + cantidadImagenes - 1].src;
+
+            for (let i = cantidadImagenes - 1; i > 0; i--) {
+
+                document.images[indiceInicial + i].src =
+                    document.images[indiceInicial + i - 1].src;
+            }
+
+            document.images[indiceInicial].src = ultima;
+        }
+
+
+        function rotarIzquierda() {
+
+            if (cantidadImagenes === 0) {
+                return;
+            }
+
+            let primera = document.images[indiceInicial].src;
+
+            for (let i = 0; i < cantidadImagenes - 1; i++) {
+
+                document.images[indiceInicial + i].src =
+                    document.images[indiceInicial + i + 1].src;
+            }
+
+            document.images[indiceInicial + cantidadImagenes - 1].src =
+                primera;
+        }
+
+
+        // ==========================================
+        // EJERCICIO 10 - JUEGO DE LAS SIETE Y MEDIA
+        // ==========================================
+
+        let puntuacionJugador = 0;
+        let juegoTerminado = false;
+
+        function pedirCarta() {
+
+            if (juegoTerminado) {
+                return;
+            }
+
+            // Carta aleatoria entre 1 y 12
+            let carta = Math.floor(Math.random() * 12) + 1;
+
+            let valor = carta;
+
+            // Las figuras valen medio punto
+            if (carta >= 10) {
+                valor = 0.5;
+            }
+
+            puntuacionJugador += valor;
+
+            document.getElementById("cartasJugador").innerHTML +=
+                '<img src="cartas/' + carta + '.jpg" alt="Carta ' +
+                carta + '">';
+
+            document.getElementById("puntuacion").innerHTML =
+                "Puntuación: " + puntuacionJugador;
+
+            if (puntuacionJugador > 7.5) {
+
+                juegoTerminado = true;
+
+                document.getElementById("resultado10").innerHTML =
+                    '<img src="cartas/pierde.jpg" alt="Has perdido">' +
+                    "<br>¡Te has pasado de siete y media! Has perdido.";
+
+            }
+        }
+
+
+        function parar() {
+
+            if (juegoTerminado) {
+                return;
+            }
+
+            juegoTerminado = true;
+
+            let puntuacionMaquina = Math.floor(Math.random() * 8) + 3;
+
+            let resultado = "";
+
+            if (puntuacionJugador > 7.5) {
+
+                resultado =
+                    '<img src="cartas/pierde.jpg">' +
+                    "<br>Has perdido.";
+
+            } else if (
+                puntuacionMaquina > 7.5 ||
+                puntuacionJugador > puntuacionMaquina
+            ) {
+
+                resultado =
+                    '<img src="cartas/gana.jpg">' +
+                    "<br>¡Has ganado!";
+
+            } else {
+
+                resultado =
+                    '<img src="cartas/pierde.jpg">' +
+                    "<br>Has perdido. La máquina ha obtenido " +
+                    puntuacionMaquina + " puntos.";
+            }
+
+            document.getElementById("resultado10").innerHTML =
+                resultado;
+        }
+
+
+        function reiniciar() {
+
+            puntuacionJugador = 0;
+            juegoTerminado = false;
+
+            document.getElementById("cartasJugador").innerHTML = "";
+
+            document.getElementById("puntuacion").innerHTML =
+                "Puntuación: 0";
+
+            document.getElementById("resultado10").innerHTML = "";
+        }
+
+    </script>
+
+</body>
+
+</html>
