@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 6 - Array de poblaciones</h1>
+
+    <p id="cantidad"></p>
+
+    <pre id="resultado"></pre>
+
+    <script src="js/datos.js"></script>
+
+    <script>
+
+        document.getElementById("cantidad").innerHTML =
+            "Número de poblaciones: " + datos.length;
+
+        var contenido = "";
+
+        for (var i = 0; i < datos.length; i++) {
+
+            contenido += JSON.stringify(datos[i]) + "\n";
+
+        }
+
+        document.getElementById("resultado").textContent = contenido;
+
+        console.log(datos);
+
+    </script>
+
+</body>
+
+</html>

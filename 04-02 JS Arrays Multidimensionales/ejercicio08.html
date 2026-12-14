@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 8 - Mostrar tabla HTML</h1>
+
+    <div id="resultado"></div>
+
+    <script src="js/datos.js"></script>
+
+    <script>
+
+        function mostrartabla(tabla, id) {
+
+            var contenido = "<table border='1'>";
+
+            for (var i = 0; i < tabla.length; i++) {
+
+                contenido += "<tr>";
+
+                for (var j = 0; j < tabla[i].length; j++) {
+
+                    if (i == 0) {
+
+                        contenido += "<th>" + tabla[i][j] + "</th>";
+
+                    } else {
+
+                        contenido += "<td>" + tabla[i][j] + "</td>";
+
+                    }
+                }
+
+                contenido += "</tr>";
+
+            }
+
+            contenido += "</table>";
+
+            document.getElementById(id).innerHTML = contenido;
+
+            return contenido;
+
+        }
+
+        var cabecera = [
+            "#",
+            "Nombre Población",
+            "2020",
+            "2010",
+            "2000",
+            "1990",
+            "1981",
+            "1970",
+            "Comunidad autónoma"
+        ];
+
+        var tabla = [cabecera].concat(datos);
+
+        mostrartabla(tabla, "resultado");
+
+    </script>
+
+</body>
+
+</html>

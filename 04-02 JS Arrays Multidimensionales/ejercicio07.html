@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 7 - Media de población por años</h1>
+
+    <div id="resultado"></div>
+
+    <script src="js/datos.js"></script>
+
+    <script>
+
+        function calcularMedia(datos) {
+
+            var anios = [2020, 2010, 2000, 1990, 1981, 1970];
+
+            var contenido = "<table border='1'>";
+
+            contenido += "<tr><th>Año</th><th>Media de población</th></tr>";
+
+            for (var j = 2; j <= 7; j++) {
+
+                var suma = 0;
+
+                for (var i = 0; i < datos.length; i++) {
+
+                    suma += datos[i][j];
+
+                }
+
+                var media = suma / datos.length;
+
+                contenido += "<tr>";
+                contenido += "<td>" + anios[j - 2] + "</td>";
+                contenido += "<td>" + media.toFixed(2) + "</td>";
+                contenido += "</tr>";
+
+            }
+
+            contenido += "</table>";
+
+            document.getElementById("resultado").innerHTML = contenido;
+
+        }
+
+        calcularMedia(datos);
+
+    </script>
+
+</body>
+
+</html>

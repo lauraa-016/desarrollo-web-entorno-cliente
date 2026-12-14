@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 1 - Array multidimensional</h1>
+
+    <ol id="lista"></ol>
+
+    <script>
+
+        var datos = new Array();
+        datos[0] = new Array("Cristina", "Seguridad", 24);
+        datos[1] = new Array("Catalina", "Bases de Datos", 17);
+        datos[2] = new Array("Vieites", "Sistemas Informáticos", 28);
+        datos[3] = new Array("Benjamin", "Redes", 26);
+
+        var contenido = "";
+
+        for (var i = 0; i < datos.length; i++) {
+            contenido += "<li>" + datos[i][0] + "</li>";
+        }
+
+        document.getElementById("lista").innerHTML = contenido;
+
+    </script>
+
+</body>
+
+</html>

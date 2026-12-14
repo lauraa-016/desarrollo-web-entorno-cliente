@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 5 - Array tridimensional</h1>
+
+    <label>Valor de i:</label>
+    <input type="number" id="i" min="1" max="100" value="1">
+
+    <label>Valor de j:</label>
+    <input type="number" id="j" min="1" max="100" value="1">
+
+    <label>Valor de k:</label>
+    <input type="number" id="k" min="1" max="100" value="1">
+
+    <button onclick="mostrar()">Mostrar resultado</button>
+
+    <p id="resultado"></p>
+
+    <script>
+
+        var tabla = new Array();
+
+        for (var i = 1; i <= 100; i++) {
+
+            tabla[i] = new Array();
+
+            for (var j = 1; j <= 100; j++) {
+
+                tabla[i][j] = new Array();
+
+            }
+        }
+
+        for (var i = 1; i <= 100; i++) {
+
+            for (var j = 1; j <= 100; j++) {
+
+                for (var k = 1; k <= 100; k++) {
+
+                    tabla[i][j][k] = i * j * k;
+
+                }
+            }
+        }
+
+        function mostrar() {
+
+            var i = Number(document.getElementById("i").value);
+            var j = Number(document.getElementById("j").value);
+            var k = Number(document.getElementById("k").value);
+
+            if (Number.isInteger(i) &&
+                Number.isInteger(j) &&
+                Number.isInteger(k) &&
+                i >= 1 && i <= 100 &&
+                j >= 1 && j <= 100 &&
+                k >= 1 && k <= 100) {
+
+                document.getElementById("resultado").innerHTML =
+                    i + " x " + j + " x " + k + " = " + tabla[i][j][k];
+
+            } else {
+
+                document.getElementById("resultado").innerHTML =
+                    "Introduce números enteros entre 1 y 100.";
+
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
