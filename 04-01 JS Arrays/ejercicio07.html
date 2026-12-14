@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7 - Arrays</title>
+</head>
+
+<body>
+
+    <h2>Ejercicio Arrays</h2>
+
+    <p>
+        Array A:
+        <input type="text" id="arrayA" value="elemento1,elemento2,elemento3">
+    </p>
+
+    <p>
+        Array B:
+        <input type="text" id="arrayB" value="elemento4,elemento5,elemento6">
+    </p>
+
+    <button onclick="mezclarArrays()">Mezclar Arrays</button>
+
+    <hr>
+
+    <p id="contenido"></p>
+    <h3 id="tamano"></h3>
+
+    <script>
+
+        function mezclarArrays() {
+
+            let arrayA = document.getElementById("arrayA").value.split(",");
+            let arrayB = document.getElementById("arrayB").value.split(",");
+
+            let arrayMix = [];
+
+            if (arrayA.length != arrayB.length) {
+
+                document.getElementById("contenido").innerHTML =
+                    "Los arrays deben tener la misma longitud.";
+
+                document.getElementById("tamano").innerHTML = "";
+
+                return;
+            }
+
+            for (let i = 0; i < arrayA.length; i++) {
+
+                arrayMix.push(arrayA[i]);
+                arrayMix.push(arrayB[i]);
+            }
+
+            document.getElementById("contenido").innerHTML =
+                "El contenido del array es: " + arrayMix.join("-");
+
+            document.getElementById("tamano").innerHTML =
+                "El tamaño del array es " + arrayMix.length;
+        }
+
+    </script>
+
+</body>
+
+</html>

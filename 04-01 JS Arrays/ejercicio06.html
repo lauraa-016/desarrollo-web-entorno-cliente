@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6 - Arrays</title>
+</head>
+
+<body>
+
+    <h2>Ejercicio 6 - Operaciones con vectores</h2>
+
+    <p>Introduce los enteros separados por comas:</p>
+
+    <input type="text" id="numeros" value="63,45,58,56">
+
+    <button onclick="cargarEjemplo()">Cargar ejemplo</button>
+
+    <br><br>
+
+    <button onclick="calcular()">Calcular</button>
+    <button onclick="reiniciar()">Reiniciar</button>
+
+    <hr>
+
+    <p id="resultado"></p>
+
+    <script>
+
+        function cargarEjemplo() {
+
+            document.getElementById("numeros").value = "63,45,58,56";
+        }
+
+        function calcular() {
+
+            let texto = document.getElementById("numeros").value;
+
+            let numeros = texto.split(",").map(Number);
+
+            if (texto.trim() == "" || numeros.some(isNaN)) {
+                document.getElementById("resultado").innerHTML =
+                    "Introduce números válidos.";
+                return;
+            }
+
+            let suma = 0;
+            let mayor = numeros[0];
+            let menor = numeros[0];
+
+            for (let i = 0; i < numeros.length; i++) {
+
+                suma += numeros[i];
+
+                if (numeros[i] > mayor) {
+                    mayor = numeros[i];
+                }
+
+                if (numeros[i] < menor) {
+                    menor = numeros[i];
+                }
+            }
+
+            let media = suma / numeros.length;
+
+            document.getElementById("resultado").innerHTML =
+                "La suma es: " + suma + "<br>" +
+                "La media es: " + media + "<br>" +
+                "El mayor es: " + mayor + "<br>" +
+                "El menor es: " + menor;
+        }
+
+        function reiniciar() {
+
+            document.getElementById("numeros").value = "";
+
+            document.getElementById("resultado").innerHTML = "";
+        }
+
+    </script>
+
+</body>
+
+</html>

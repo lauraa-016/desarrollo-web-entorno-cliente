@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Arrays</title>
+</head>
+
+<body>
+
+    <h2>Ejercicio 2 - Moda y mediana</h2>
+
+    <button onclick="crearArray()">Generar array</button>
+
+    <p id="original"></p>
+    <p id="ordenado"></p>
+    <p id="moda"></p>
+    <p id="mediana"></p>
+
+    <script>
+
+        function crearArray() {
+
+            let numeros = [];
+
+            for (let i = 0; i < 50; i++) {
+                numeros.push(Math.floor(Math.random() * 10) + 1);
+            }
+
+            let ordenados = numeros.slice();
+
+            ordenados.sort(function (a, b) {
+                return b - a;
+            });
+
+            // Calcular la moda
+            let frecuencias = {};
+            let moda = ordenados[0];
+            let maxFrecuencia = 0;
+
+            for (let i = 0; i < ordenados.length; i++) {
+
+                let numero = ordenados[i];
+
+                if (frecuencias[numero] == undefined) {
+                    frecuencias[numero] = 1;
+                } else {
+                    frecuencias[numero]++;
+                }
+
+                if (frecuencias[numero] > maxFrecuencia) {
+                    maxFrecuencia = frecuencias[numero];
+                    moda = numero;
+                }
+            }
+
+            // Calcular la mediana
+            let mediana = (ordenados[24] + ordenados[25]) / 2;
+
+            document.getElementById("original").innerHTML =
+                "Array original: " + numeros.join(", ");
+
+            document.getElementById("ordenado").innerHTML =
+                "Array ordenado de mayor a menor: " + ordenados.join(", ");
+
+            document.getElementById("moda").innerHTML =
+                "La moda es: " + moda;
+
+            document.getElementById("mediana").innerHTML =
+                "La mediana es: " + mediana;
+        }
+
+    </script>
+
+</body>
+
+</html>

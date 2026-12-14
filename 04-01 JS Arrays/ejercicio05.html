@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5 - Arrays</title>
+</head>
+
+<body>
+
+    <h2>Ejercicio Arrays</h2>
+
+    <p>
+        Introduce un elemento:
+        <input type="text" id="elemento">
+        <button onclick="addElemento()">Add</button>
+    </p>
+
+    <button onclick="ordenarArray()">Ordenar array</button>
+
+    <hr>
+
+    <p id="contenido"></p>
+    <h3 id="tamano"></h3>
+
+    <script>
+
+        let array = [];
+
+        function addElemento() {
+
+            let elemento = document.getElementById("elemento").value;
+
+            if (elemento != "") {
+
+                array.push(elemento);
+
+                document.getElementById("elemento").value = "";
+
+                mostrarArray();
+            }
+        }
+
+        function ordenarArray() {
+
+            array.sort();
+
+            mostrarArray();
+        }
+
+        function mostrarArray() {
+
+            document.getElementById("contenido").innerHTML =
+                "El contenido del array es: " + array.join("-");
+
+            document.getElementById("tamano").innerHTML =
+                "El tamaño del array es " + array.length;
+        }
+
+    </script>
+
+</body>
+
+</html>

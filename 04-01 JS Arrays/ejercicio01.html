@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Arrays</title>
+</head>
+
+<body>
+
+    <h2>Ejercicio 1 - Números aleatorios</h2>
+
+    <button onclick="crearArray()">Generar array</button>
+
+    <p id="array"></p>
+    <p id="mayor"></p>
+    <p id="menor"></p>
+    <p id="media"></p>
+
+    <script>
+
+        function crearArray() {
+
+            let numeros = [];
+
+            for (let i = 0; i < 50; i++) {
+                numeros.push(Math.random() * 100);
+            }
+
+            let mayor = numeros[0];
+            let menor = numeros[0];
+            let suma = 0;
+
+            for (let i = 0; i < numeros.length; i++) {
+
+                if (numeros[i] > mayor) {
+                    mayor = numeros[i];
+                }
+
+                if (numeros[i] < menor) {
+                    menor = numeros[i];
+                }
+
+                suma += numeros[i];
+            }
+
+            let media = suma / numeros.length;
+
+            document.getElementById("array").innerHTML =
+                "Array generado: " + numeros.join(", ");
+
+            document.getElementById("mayor").innerHTML =
+                "El mayor es: " + mayor;
+
+            document.getElementById("menor").innerHTML =
+                "El menor es: " + menor;
+
+            document.getElementById("media").innerHTML =
+                "La media es: " + media;
+        }
+
+    </script>
+
+</body>
+
+</html>

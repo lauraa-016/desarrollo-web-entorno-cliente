@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8 - Arrays</title>
+</head>
+
+<body>
+
+    <h2>Ejercicio Arrays</h2>
+
+    <p>
+        Array X:
+        <input type="text" id="arrayX" value="X1,X2,X3,X4,X5">
+    </p>
+
+    <p>
+        Array Y:
+        <input type="text" id="arrayY" value="Y1,Y2">
+    </p>
+
+    <p>
+        Array Z:
+        <input type="text" id="arrayZ" value="Z1,Z2,Z3,Z4,Z5,Z6,Z7,Z8">
+    </p>
+
+    <button onclick="mezclarArrays()">Mezclar Arrays</button>
+
+    <hr>
+
+    <p id="contenido"></p>
+    <h3 id="tamano"></h3>
+
+    <script>
+
+        function mezclarArrays() {
+
+            let arrayX = document.getElementById("arrayX").value.split(",");
+            let arrayY = document.getElementById("arrayY").value.split(",");
+            let arrayZ = document.getElementById("arrayZ").value.split(",");
+
+            let arrayMix = [];
+
+            let mayor = Math.max(arrayX.length, arrayY.length, arrayZ.length);
+
+            for (let i = 0; i < mayor; i++) {
+
+                if (i < arrayX.length) {
+                    arrayMix.push(arrayX[i]);
+                }
+
+                if (i < arrayY.length) {
+                    arrayMix.push(arrayY[i]);
+                }
+
+                if (i < arrayZ.length) {
+                    arrayMix.push(arrayZ[i]);
+                }
+            }
+
+            document.getElementById("contenido").innerHTML =
+                "El contenido del array es: " + arrayMix.join("-");
+
+            document.getElementById("tamano").innerHTML =
+                "El tamaño del array es " + arrayMix.length;
+        }
+
+    </script>
+
+</body>
+
+</html>

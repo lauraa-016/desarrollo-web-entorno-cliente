@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 9 - Gestión de personal</title>
+</head>
+
+<body>
+
+    <h2>Gestión de personal de empresa</h2>
+
+    <h3>Insertar</h3>
+
+    <p>
+        Identificador:
+        <input type="text" id="id">
+    </p>
+
+    <p>
+        Nombre:
+        <input type="text" id="nombre">
+    </p>
+
+    <p>
+        Apellido:
+        <input type="text" id="apellido">
+    </p>
+
+    <p>
+        Fecha de nacimiento:
+        <input type="date" id="fechaNacimiento">
+    </p>
+
+    <p>
+        Puesto:
+        <input type="text" id="puesto">
+    </p>
+
+    <button onclick="insertarDatos()">Insertar Trabajador</button>
+
+    <hr>
+
+    <h3>Mostrar todos</h3>
+
+    <button onclick="mostrarTodos()">Mostrar Todos</button>
+
+    <hr>
+
+    <h3>Mostrar Uno</h3>
+
+    <p>
+        ID:
+        <input type="text" id="idBuscar">
+        <button onclick="mostrarUno()">Mostrar Uno</button>
+    </p>
+
+    <hr>
+
+    <h3>Mostrar años activos hasta jubilación</h3>
+
+    <button onclick="mostrarAniosActivos()">Mostrar Años Activos</button>
+
+    <hr>
+
+    <h3>Datos</h3>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        let trabajadores = [];
+
+        // Insertar datos de un trabajador
+        function insertarDatos() {
+
+            let id = document.getElementById("id").value;
+            let nombre = document.getElementById("nombre").value;
+            let apellido = document.getElementById("apellido").value;
+            let fechaNacimiento = document.getElementById("fechaNacimiento").value;
+            let puesto = document.getElementById("puesto").value;
+
+            if (id == "" || nombre == "" || apellido == "" ||
+                fechaNacimiento == "" || puesto == "") {
+
+                alert("Debes rellenar todos los campos.");
+                return;
+            }
+
+            // Comprobar que el ID no esté repetido
+            for (let i = 0; i < trabajadores.length; i += 5) {
+
+                if (trabajadores[i] == id) {
+                    alert("El ID ya existe.");
+                    return;
+                }
+            }
+
+            // Guardar los cinco datos en el mismo array
+            trabajadores.push(id);
+            trabajadores.push(nombre);
+            trabajadores.push(apellido);
+            trabajadores.push(fechaNacimiento);
+            trabajadores.push(puesto);
+
+            alert("Trabajador insertado correctamente.");
+
+            document.getElementById("id").value = "";
+            document.getElementById("nombre").value = "";
+            document.getElementById("apellido").value = "";
+            document.getElementById("fechaNacimiento").value = "";
+            document.getElementById("puesto").value = "";
+        }
+
+
+        // Mostrar todos los trabajadores
+        function mostrarTodos() {
+
+            let resultado = "<ul>";
+
+            for (let i = 0; i < trabajadores.length; i += 5) {
+
+                resultado += "<li>";
+                resultado += trabajadores[i + 1] + " " + trabajadores[i + 2];
+
+                resultado += "<ul>";
+                resultado += "<li>ID: " + trabajadores[i] + "</li>";
+                resultado += "<li>Fecha de nacimiento: " + trabajadores[i + 3] + "</li>";
+                resultado += "<li>Puesto: " + trabajadores[i + 4] + "</li>";
+                resultado += "</ul>";
+
+                resultado += "</li>";
+            }
+
+            resultado += "</ul>";
+
+            document.getElementById("resultado").innerHTML = resultado;
+        }
+
+
+        // Mostrar un trabajador mediante su ID
+        function mostrarUno() {
+
+            let idBuscar = document.getElementById("idBuscar").value;
+
+            let encontrado = false;
+
+            for (let i = 0; i < trabajadores.length; i += 5) {
+
+                if (trabajadores[i] == idBuscar) {
+
+                    let resultado = "<ul>";
+
+                    resultado += "<li>" + trabajadores[i + 1] + " " + trabajadores[i + 2];
+
+                    resultado += "<ul>";
+                    resultado += "<li>ID: " + trabajadores[i] + "</li>";
+                    resultado += "<li>Fecha de nacimiento: " + trabajadores[i + 3] + "</li>";
+                    resultado += "<li>Puesto: " + trabajadores[i + 4] + "</li>";
+                    resultado += "</ul>";
+
+                    resultado += "</li>";
+                    resultado += "</ul>";
+
+                    document.getElementById("resultado").innerHTML = resultado;
+
+                    encontrado = true;
+                    break;
+                }
+            }
+
+            if (!encontrado) {
+                document.getElementById("resultado").innerHTML =
+                    "No se ha encontrado ningún trabajador con ese ID.";
+            }
+        }
+
+
+        // Mostrar los días que quedan hasta la jubilación
+        function mostrarAniosActivos() {
+
+            let resultado = "<ul>";
+
+            let hoy = new Date();
+
+            for (let i = 0; i < trabajadores.length; i += 5) {
+
+                let fechaNacimiento = new Date(trabajadores[i + 3] + "T00:00:00");
+
+                let fechaJubilacion = new Date(fechaNacimiento);
+
+                fechaJubilacion.setFullYear(fechaJubilacion.getFullYear() + 67);
+
+                let diasRestantes = Math.ceil(
+                    (fechaJubilacion - hoy) / (1000 * 60 * 60 * 24)
+                );
+
+                if (diasRestantes < 0) {
+                    diasRestantes = 0;
+                }
+
+                resultado += "<li>";
+                resultado += trabajadores[i + 1] + " " + trabajadores[i + 2];
+                resultado += " - Días restantes hasta la jubilación: " + diasRestantes;
+                resultado += "</li>";
+            }
+
+            resultado += "</ul>";
+
+            document.getElementById("resultado").innerHTML = resultado;
+        }
+
+    </script>
+
+</body>
+
+</html>
