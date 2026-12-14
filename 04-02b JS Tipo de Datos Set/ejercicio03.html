@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 3 - Verificar Personaje</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 3 - Verificar la Existencia de un Personaje</h1>
+
+    <script>
+
+        const personajesSet = new Set();
+
+        personajesSet.add("Frodo");
+        personajesSet.add("Sam");
+        personajesSet.add("Gandalf");
+        personajesSet.add("Aragorn");
+        personajesSet.add("Legolas");
+
+        function verificarPersonaje(personajesSet, personaje) {
+
+            return personajesSet.has(personaje);
+
+        }
+
+        console.log(verificarPersonaje(personajesSet, "Frodo"));
+        console.log(verificarPersonaje(personajesSet, "Gollum"));
+
+    </script>
+
+    <a href="index.html">Volver al índice</a>
+
+</body>
+
+</html>

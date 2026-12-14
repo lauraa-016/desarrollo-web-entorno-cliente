@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 4 - Número de Personajes</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 4 - Obtener el Número de Personajes</h1>
+
+    <script>
+
+        const personajesSet = new Set();
+
+        personajesSet.add("Frodo");
+        personajesSet.add("Sam");
+        personajesSet.add("Gandalf");
+        personajesSet.add("Aragorn");
+        personajesSet.add("Legolas");
+
+        function obtenerNumeroPersonajes(personajesSet) {
+
+            return personajesSet.size;
+
+        }
+
+        console.log(obtenerNumeroPersonajes(personajesSet));
+
+    </script>
+
+    <a href="index.html">Volver al índice</a>
+
+</body>
+
+</html>

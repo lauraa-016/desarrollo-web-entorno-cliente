@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7 - Combinar Sets</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 7 - Combinar dos Sets de Personajes</h1>
+
+    <script>
+
+        const set1 = new Set([
+            "Frodo",
+            "Sam",
+            "Gandalf",
+            "Aragorn"
+        ]);
+
+        const set2 = new Set([
+            "Gandalf",
+            "Aragorn",
+            "Legolas",
+            "Gimli"
+        ]);
+
+        function union(setA, setB) {
+            let _union = new Set(setA);
+            for (let elem of setB) {
+                _union.add(elem);
+            }
+            return _union;
+        }
+
+        const personajesSet = union(set1, set2);
+
+        console.log(personajesSet);
+
+    </script>
+
+    <a href="index.html">Volver al índice</a>
+
+</body>
+
+</html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 6 - Eliminar Personaje</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 6 - Eliminar Personaje</h1>
+
+    <script>
+
+        const personajesSet = new Set();
+
+        personajesSet.add("Frodo");
+        personajesSet.add("Sam");
+        personajesSet.add("Gandalf");
+        personajesSet.add("Aragorn");
+        personajesSet.add("Legolas");
+
+        function eliminarPersonaje(personajesSet, personaje) {
+
+            if (personajesSet.has(personaje)) {
+
+                personajesSet.delete(personaje);
+
+                console.log(personaje + " ha sido eliminado del conjunto.");
+
+            } else {
+
+                console.log(personaje + " no estaba en el conjunto.");
+
+            }
+
+        }
+
+        eliminarPersonaje(personajesSet, "Sam");
+        eliminarPersonaje(personajesSet, "Gollum");
+
+        console.log(personajesSet);
+
+    </script>
+
+    <a href="index.html">Volver al índice</a>
+
+</body>
+
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 5 - Agregar Personajes Únicos</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 5 - Agregar Personajes Únicos</h1>
+
+    <script>
+
+        const personajesSet = new Set();
+
+        personajesSet.add("Frodo");
+        personajesSet.add("Sam");
+        personajesSet.add("Gandalf");
+        personajesSet.add("Aragorn");
+        personajesSet.add("Legolas");
+
+        function agregarPersonaje(personajesSet, personaje) {
+
+            if (!personajesSet.has(personaje)) {
+
+                personajesSet.add(personaje);
+
+            }
+
+            return personajesSet;
+
+        }
+
+        agregarPersonaje(personajesSet, "Gimli");
+        agregarPersonaje(personajesSet, "Frodo");
+
+        console.log(personajesSet);
+
+    </script>
+
+    <a href="index.html">Volver al índice</a>
+
+</body>
+
+</html>
