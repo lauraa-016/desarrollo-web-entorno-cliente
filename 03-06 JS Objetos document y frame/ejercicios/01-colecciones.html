@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1 - Colecciones</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Ejercicio 1</h1>
+        <p>Colecciones del objeto Document</p>
+    </header>
+
+    <main>
+
+        <a href="../index.html">Volver al menú</a>
+
+        <h2>Elementos del documento</h2>
+
+        <a name="ancla1">Ancla de ejemplo</a>
+
+        <p>
+            <a href="https://www.google.com">Enlace a Google</a>
+        </p>
+
+        <form>
+            <input type="text" name="nombre" placeholder="Nombre">
+            <input type="submit" value="Enviar">
+        </form>
+
+        <img src="https://via.placeholder.com/100" alt="Imagen de ejemplo">
+
+        <h2>Resultados de las colecciones</h2>
+
+        <div id="resultado"></div>
+
+    </main>
+
+    <script>
+
+        function mostrarColeccion(nombre, coleccion) {
+
+            let resultado = "<h3>" + nombre + "</h3>";
+
+            if (coleccion.length === 0) {
+                resultado += "<p>No hay elementos.</p>";
+            } else {
+
+                resultado += "<ul>";
+
+                for (let i = 0; i < coleccion.length; i++) {
+
+                    resultado += "<li>" + coleccion[i].outerHTML + "</li>";
+
+                }
+
+                resultado += "</ul>";
+            }
+
+            document.getElementById("resultado").innerHTML += resultado;
+
+        }
+
+        mostrarColeccion("Anchors", document.anchors);
+
+        mostrarColeccion("Applets", document.applets);
+
+        mostrarColeccion("Links", document.links);
+
+        mostrarColeccion("Forms", document.forms);
+
+        mostrarColeccion("Images", document.images);
+
+        mostrarColeccion("Scripts", document.scripts);
+
+        mostrarColeccion("StyleSheets", document.styleSheets);
+
+        let cookies = document.cookie;
+
+        document.getElementById("resultado").innerHTML +=
+            "<h3>Cookies</h3><p>" + (cookies || "No hay cookies.") + "</p>";
+
+    </script>
+
+</body>
+
+</html>

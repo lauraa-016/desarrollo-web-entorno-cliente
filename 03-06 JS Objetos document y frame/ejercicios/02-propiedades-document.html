@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2 - Propiedades Document</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Ejercicio 2</h1>
+        <p>Propiedades del objeto Document</p>
+    </header>
+
+    <main>
+
+        <a href="../index.html">Volver al menú</a>
+
+        <h2>Propiedades del documento</h2>
+
+        <div id="resultado"></div>
+
+    </main>
+
+    <script>
+
+        let resultado = "";
+
+        resultado += "<p><strong>Domain:</strong> " + document.domain + "</p>";
+
+        resultado += "<p><strong>Last Modified:</strong> " +
+            document.lastModified + "</p>";
+
+        resultado += "<p><strong>Ready State:</strong> " +
+            document.readyState + "</p>";
+
+        resultado += "<p><strong>Referrer:</strong> " +
+            document.referrer + "</p>";
+
+        resultado += "<p><strong>Title:</strong> " +
+            document.title + "</p>";
+
+        resultado += "<p><strong>URL:</strong> " +
+            document.URL + "</p>";
+
+        document.getElementById("resultado").innerHTML = resultado;
+
+    </script>
+
+</body>
+
+</html>

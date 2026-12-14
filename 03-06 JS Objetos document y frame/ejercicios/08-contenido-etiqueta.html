@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8 - Contenido etiqueta</title>
+</head>
+
+<body>
+
+    <h1>Una cabecera h1</h1>
+
+    <h2>Una cabecera h2</h2>
+
+    <p>Un parrafo</p>
+
+    <span>Torremolinos</span>
+
+    <p id="explica"></p>
+
+    <h2 id="elemento"></h2>
+
+    <script>
+
+        etiqueta = prompt(
+            'Ingrese el contenido que deseas conocer (p,h1,h2,span):',
+            ''
+        );
+
+        const collection = document.getElementsByTagName(etiqueta);
+
+        document.getElementById("explica").innerHTML =
+            "El contenido de la etiqueta " + etiqueta + " es:";
+
+        document.getElementById("elemento").innerHTML =
+            collection[0].innerHTML;
+
+    </script>
+
+</body>
+
+</html>

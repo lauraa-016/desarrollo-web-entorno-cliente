@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Hello World!</title>
+</head>
+
+<body>
+
+    <h1>Ejercicio 6 - getElementsByName()</h1>
+
+    <p>
+        <input type="text" name="etiquetaARellenar1">
+        elemento1
+    </p>
+
+    <p>
+        <input type="text" name="etiquetaARellenar2">
+        elemento2
+    </p>
+
+    <script>
+
+        nombre = prompt('Ingrese su nombre:', '');
+
+        let elementos1 = document.getElementsByName("etiquetaARellenar1");
+
+        let elementos2 = document.getElementsByName("etiquetaARellenar2");
+
+        elementos1[0].value = nombre;
+
+        elementos2[0].value = nombre;
+
+    </script>
+
+</body>
+
+</html>
