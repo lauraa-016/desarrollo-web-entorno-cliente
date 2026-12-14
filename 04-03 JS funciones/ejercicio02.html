@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 2</title>
+</head>
+
+<body>
+
+    <h1>Lista ordenada</h1>
+
+    <div id="algo"> </div>
+
+    <script>
+
+        function Ej2JS(valores, id) {
+
+            let elementos = valores.split(",");
+            let lista = "<ol>";
+
+            for (let i = 0; i < elementos.length; i++) {
+                lista += "<li>" + elementos[i].trim() + "</li>";
+            }
+
+            lista += "</ol>";
+
+            document.getElementById(id).innerHTML = lista;
+        }
+
+        Ej2JS("hola,adios,bien,Hasta mañana", "algo");
+
+    </script>
+
+</body>
+
+</html>

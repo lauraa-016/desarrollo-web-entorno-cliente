@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 9</title>
+</head>
+
+<body>
+
+    <h1>Cuadrado mágico 3x3</h1>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        function cuadradoMagico(i) {
+
+            let cuadrado = [
+                [i + 3, i + 8, i + 1],
+                [i + 2, i + 4, i + 6],
+                [i + 7, i, i + 5]
+            ];
+
+            let tabla = "<table border='1' cellpadding='10'>";
+
+            for (let fila = 0; fila < 3; fila++) {
+
+                tabla += "<tr>";
+
+                for (let columna = 0; columna < 3; columna++) {
+
+                    tabla += "<td>" + cuadrado[fila][columna] + "</td>";
+                }
+
+                tabla += "</tr>";
+            }
+
+            tabla += "</table>";
+
+            return tabla;
+        }
+
+        let i = parseInt(prompt("Introduce el valor de i:"));
+
+        document.getElementById("resultado").innerHTML = cuadradoMagico(i);
+
+    </script>
+
+</body>
+
+</html>

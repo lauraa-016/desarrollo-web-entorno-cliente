@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 10</title>
+</head>
+
+<body>
+
+    <h1>Cambiar color del texto</h1>
+
+    <p id="texto">Este texto cambiará de color.</p>
+
+    <label for="color">Selecciona un color:</label>
+
+    <select id="color">
+        <option value="red">Rojo</option>
+        <option value="blue">Azul</option>
+        <option value="green">Verde</option>
+        <option value="orange">Naranja</option>
+        <option value="purple">Morado</option>
+        <option value="black">Negro</option>
+    </select>
+
+    <button onclick="cambiarColor('texto', document.getElementById('color').value)">
+        Cambiar color
+    </button>
+
+    <script>
+
+        function cambiarColor(Parametro, nombreColor) {
+
+            let obj = document.getElementById(Parametro);
+            obj.style.color = nombreColor;
+        }
+
+    </script>
+
+</body>
+
+</html>

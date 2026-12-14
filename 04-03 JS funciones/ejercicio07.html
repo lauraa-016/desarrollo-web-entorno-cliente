@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 7</title>
+</head>
+
+<body>
+
+    <h1>Función flecha y método map()</h1>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        let a = ["ola", "adios", "amalia pide muchos detalles"];
+
+        let negrita = (texto) => "<strong>" + texto + "</strong>";
+
+        let resultado = a.map(negrita);
+
+        document.getElementById("resultado").innerHTML =
+            resultado.join("<br>");
+
+    </script>
+
+</body>
+
+</html>

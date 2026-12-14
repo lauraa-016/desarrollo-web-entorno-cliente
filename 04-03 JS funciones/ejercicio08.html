@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 8</title>
+</head>
+
+<body>
+
+    <h1>Array multidimensional aleatorio</h1>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        function generarTabla() {
+
+            let numeros = [];
+
+            for (let i = 0; i < 4; i++) {
+
+                numeros[i] = [];
+
+                for (let j = 0; j < 5; j++) {
+
+                    numeros[i][j] = Math.floor(Math.random() * 10);
+                }
+            }
+
+            let tabla = "<table border='1' cellpadding='10'>";
+
+            for (let i = 0; i < 4; i++) {
+
+                tabla += "<tr>";
+
+                for (let j = 0; j < 5; j++) {
+
+                    tabla += "<td>" + numeros[i][j] + "</td>";
+                }
+
+                tabla += "</tr>";
+            }
+
+            tabla += "</table>";
+
+            return tabla;
+        }
+
+        document.getElementById("resultado").innerHTML = generarTabla();
+
+    </script>
+
+</body>
+
+</html>

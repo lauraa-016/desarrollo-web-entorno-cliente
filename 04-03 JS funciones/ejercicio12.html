@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 12</title>
+</head>
+
+<body>
+
+    <h1>Factorial de un número de manera recursiva</h1>
+
+    <label for="numero">Introduce un número:</label>
+
+    <input type="number" id="numero" min="0" max="170" step="1">
+
+    <button onclick="calcularFactorial()">Calcular factorial</button>
+
+    <p id="resultado"></p>
+
+    <script>
+
+        function factorial(valor) {
+
+            if (valor == 0 || valor == 1) {
+                return 1;
+            } else {
+                return valor * factorial(valor - 1);
+            }
+        }
+
+        function calcularFactorial() {
+
+            let entrada = document.getElementById("numero").value;
+            let numero = Number(entrada);
+
+            if (entrada == "" || !Number.isInteger(numero) ||
+                numero < 0 || numero > 170) {
+
+                document.getElementById("resultado").innerHTML =
+                    "Introduce un número entero entre 0 y 170.";
+
+            } else {
+
+                document.getElementById("resultado").innerHTML =
+                    "El factorial de " + numero + " es " + factorial(numero);
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>

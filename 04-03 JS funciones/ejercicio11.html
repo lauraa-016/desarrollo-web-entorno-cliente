@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 11</title>
+</head>
+
+<body>
+
+    <h1>Función recursiva</h1>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        function factorial(valor) {
+
+            if (valor == 1) return 1;
+
+            else return valor * factorial(valor - 1);
+        }
+
+        document.getElementById("resultado").innerHTML = factorial(5);
+
+    </script>
+
+</body>
+
+</html>

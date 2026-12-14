@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ejercicio 1</title>
+</head>
+
+<body>
+
+    <h1>Funciones trigonométricas</h1>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        function Ej1Trigonometrica(grados, operacion) {
+
+            let radianes = grados * Math.PI / 180;
+
+            switch (operacion) {
+                case "cos":
+                    return Math.cos(radianes);
+
+                case "sen":
+                    return Math.sin(radianes);
+
+                case "tan":
+                    return Math.tan(radianes);
+
+                default:
+                    return "Operación incorrecta";
+            }
+        }
+
+        let grados = Number(prompt("Introduce un ángulo en grados:"));
+        let operacion = prompt("Introduce cos, sen o tan:");
+
+        document.getElementById("resultado").innerHTML =
+            Ej1Trigonometrica(grados, operacion);
+
+    </script>
+
+</body>
+
+</html>
